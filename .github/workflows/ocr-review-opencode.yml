@@ -1,9 +1,9 @@
 name: OpenCodeReview PR Review
 
 on:
-  pull_request_target:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] intentional fork review; head code is never checked out
     types: [opened, synchronize, reopened, ready_for_review]
-  issue_comment:
+  issue_comment: # zizmor: ignore[dangerous-triggers] restricted to authorized reviewers; head code is never checked out
     types: [created]
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
       - name: Get PR context
         id: pr-context
         if: github.event_name == 'issue_comment'
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const prNumber = context.issue.number;
